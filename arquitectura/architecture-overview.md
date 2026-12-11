@@ -12,36 +12,57 @@ Ver también: [README](../README.md) · [Seguridad](../SEGURIDAD.md) · [Pruebas
 
 ```mermaid
 graph LR
-    User((Negocio)) --> FE[Frontend React 19]
-    FE --> Auth[Autenticación y control de acceso]
-
-    subgraph Core [Backend - Express 5]
-        Auth --> Ops[Módulo Operativo]
-        Auth --> Inv[Módulo Logístico]
-        Auth --> Fin[Módulo Financiero]
-        Ops --- VClass[Clasificador de vehículos]
-        Inv --- OCR[Lectura de facturas OCR]
-        Fin --- FEng[Motor financiero]
+    subgraph Usuarios
+        Neg(("Negocios afiliados<br/>talleres, veterinarias,<br/>aseo y distribuidoras"))
+        Cli(("Clientes finales"))
     end
 
-    subgraph Data [Persistencia - Supabase]
-        DB[(PostgreSQL)] --> Kardex[[Libro inmutable]]
+    subgraph Front ["Frontend - React 19, instalable como app"]
+        App["Aplicación de gestión"]
+        Pub["Páginas públicas<br/>registro por QR y Mi Puntaje"]
     end
 
-    subgraph Externals [Servicios externos]
-        MSG[WhatsApp → Telegram → Email]
-        Pay[Bold / Addi / Mercado Pago]
-        DIAN[Dataico - DIAN]
-        GCal[Google Calendar]
+    subgraph Core ["Backend - Express 5"]
+        Auth["Autenticación y permisos por rol"]
+        Ops["Operación<br/>recepción, servicios, ventas y pedidos"]
+        Inv["Inventario y compras<br/>kardex, proveedores, lectura de facturas"]
+        Fin["Finanzas<br/>liquidación, impuestos y contabilidad"]
+        Score["Puntaje<br/>EFISCO Score y Score B2B"]
+        Com["Comercial<br/>suscripciones y referidos"]
+        Docs["Avisos y documentos<br/>mensajes y PDF"]
     end
 
-    Ops & Inv & Fin --> DB
-    Ops --> MSG
-    Ops --> GCal
-    Fin --> MSG
-    Fin --> Pay
+    subgraph Data ["Persistencia - Supabase"]
+        DB[("PostgreSQL<br/>datos aislados por negocio")]
+        Ledger[["Libro contable inmutable"]]
+    end
+
+    subgraph Externos ["Servicios externos"]
+        MSG["Mensajería<br/>WhatsApp, Telegram, correo"]
+        Pay["Pasarelas de pago"]
+        DIAN["Facturación electrónica DIAN"]
+        Cal["Google Calendar"]
+    end
+
+    Neg --> App
+    Cli --> Pub
+    App & Pub --> Auth
+    Auth --> Ops & Inv & Fin & Score & Com
+    Ops --> Inv
+    Ops --> Fin
+    Inv --> Fin
+    Fin -- "comportamiento de pago" --> Score
+    Ops & Fin --> Docs
+    Ops & Inv & Score & Com --> DB
+    Fin --> Ledger
+    Ledger --- DB
+    Docs --> MSG
+    Ops --> Cal
+    Fin & Com --> Pay
     Fin --> DIAN
 ```
+
+Todos los sectores comparten el mismo núcleo: cada negocio adapta la operación a su actividad (servicios en bahía, ventas de mostrador o pedidos de producción), pero el inventario, las finanzas, el libro contable y el puntaje funcionan igual para todos.
 
 ## 2. Ciclo de una orden de trabajo
 
