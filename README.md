@@ -49,4 +49,4 @@
 Es la versión pública de la documentación interna. Se omiten a propósito la configuración de infraestructura, las rutas de administración y el detalle operativo de seguridad. El código vive en repositorios privados.
 
 ## Autor
-Brandon Jiménez ([@brandonjimenez21](https://github.com/brandonjimenez21)).
+Brandon Jimenez ([@brandonjimenez21](https://github.com/brandonjimenez21)).
