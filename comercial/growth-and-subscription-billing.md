@@ -2,7 +2,7 @@
 
 ## Resumen Ejecutivo
 - **Pago por uso:** sin plan mensual ni costo de entrada; un taller paga $535 COP por orden liquidada ($416 desde la orden 120 del mes).
-- Mes gratis de bienvenida de 30 días para cuentas nuevas.
+- Periodo gratis de bienvenida para cuentas nuevas: 30 días para negocios y 15 días para distribuidoras (desde 2026-12-18).
 - Crecimiento por referidos: hasta 100% de descuento con 3 negocios referidos.
 - Las sucursales se facturan en conjunto, así el grupo alcanza antes la tarifa menor.
 
@@ -33,11 +33,14 @@ Una orden cuesta lo mismo tenga uno o varios servicios.
 Una venta es un pedido guardado, sin importar cuántos productos tenga. En aseo, esta tarifa reemplaza la de venta directa por unidad.
 
 ### Distribuidoras (2026-10-10)
-Mes gratis de 30 días y después $100 COP por consulta evaluada (sin cobros mientras las consultas sigan desactivadas).
+Periodo gratis de 15 días para distribuidoras nuevas y después $100 COP por consulta evaluada (sin cobros mientras las consultas sigan desactivadas).
+
+- Las distribuidoras registradas antes del 2026-12-18 conservan las condiciones que tenían.
+- El beneficio gratuito que el equipo de EFISCO otorgue manualmente sigue siendo de 30 días.
 
 ## 2. Mes gratis de bienvenida (2026-08-31)
 
-- 30 días desde la activación de la cuenta.
+- 30 días desde la activación de la cuenta. En distribuidoras nuevas, 15 días (desde 2026-12-18); el beneficio otorgado manualmente es de 30.
 - Durante ese periodo **no se acumula ningún cargo** (desde 2026-10-02), incluidas las sucursales.
 - No es acumulable. Al vencer, se avisa por correo.
 

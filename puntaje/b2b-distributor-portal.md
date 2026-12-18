@@ -171,15 +171,26 @@ Evita que dos distribuidoras usen el mismo cupo antes de que el taller confirme.
 
 La consulta del indicador para pedidos a crédito entre distribuidoras está suspendida. Las devoluciones entre distribuidoras no están disponibles todavía.
 
-## 12. Equipo, roles y permisos (2026-11-08)
+## 12. Equipo, roles y permisos (actualizado el 2026-12-18)
 
 | Rol | Puede |
 |---|---|
-| Administrador | Todo |
+| Propietario (la cuenta principal) | Todo, incluidos usuarios, permisos y configuración de la cuenta |
+| Administrador | Operar el negocio completo. Usuarios y configuración solo si el Propietario se los delega |
 | Ventas | Consultar, incluida la información financiera. Opcionalmente decidir y despachar pedidos |
 | Bodega | Despachar y registrar recepciones, **sin ver precios, costos ni cartera** |
 | Contador | Consultar y auditar la bitácora |
+| Transportista | Ver las entregas que le asignen y registrar quién recibe, sin precios |
 
+### Delegación a un administrador
+
+| Permiso delegable | Qué habilita |
+|---|---|
+| Usuarios | Crear, cambiar y desvincular personas que no sean administradoras |
+| Cuenta | Datos de la cuenta: contrato, método de pago y perfil tributario |
+
+- Solo el Propietario crea, cambia o desvincula administradores, y solo él les delega estos permisos.
+- Los permisos se comprueban en el servidor, no solo ocultando opciones en pantalla.
 - Ventas no aprueba pedidos a crédito.
 - Ventas y bodega solo despachan contra una solicitud aprobada.
 - Cada despacho registra quién lo hizo y cuándo, y los cambios de permisos quedan en bitácora.
@@ -196,8 +207,9 @@ La consulta del indicador para pedidos a crédito entre distribuidoras está sus
 
 | Concepto | Regla |
 |---|---|
-| Prueba gratis | 30 días desde el alta |
-| Consulta con puntaje, después del mes gratis | $100 COP |
+| Periodo gratis, cuentas nuevas | 15 días desde el alta (desde 2026-12-18; las anteriores conservan sus condiciones) |
+| Beneficio gratuito otorgado manualmente por EFISCO | 30 días |
+| Consulta con puntaje, después del periodo gratis | $100 COP |
 | Consultas sin puntaje disponible o fallidas | No se cobran |
 | Método de pago | Transferencia, PSE, tarjeta o efectivo (sin cobro automático todavía) |
 | Contrato | Versionado, con PDF firmado, hash SHA-256 y trazabilidad (fecha, IP, código) |
@@ -231,3 +243,4 @@ Desde la versión `v2.1_B2B` (2026-10-12) el contrato penaliza las consultas no 
 | 2026-11-13 | Inicio de la publicación de las mejoras de crédito |
 | 2026-11-14 | Portal verificado en producción |
 | 2026-11-17 | Publicación completada y verificada |
+| 2026-12-18 | Periodo gratis de 15 días para cuentas nuevas, permisos del Propietario y rol Transportista |
